@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/home/ContactSection.tsx"
+        ],
+        "createdAt": "2026-12-19T21:58:35.353Z",
+        "reason": "Pre-existing brand heading style outside requested copy scope"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/home/FeatureOrbCarousel.tsx"
+        ],
+        "createdAt": "2026-12-19T21:58:35.428Z",
+        "reason": "Pre-existing brand heading style outside requested copy scope"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/app/news/[category]/[slug]/NewsArticleDetailView.tsx"
+        ],
+        "createdAt": "2026-12-19T21:58:35.506Z",
+        "reason": "Pre-existing article callout style outside requested Facebook link scope"
+      }
+    ]
+  }
+}

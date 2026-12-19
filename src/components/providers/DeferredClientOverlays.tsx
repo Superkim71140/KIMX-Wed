@@ -13,14 +13,8 @@ const LazyQuoteModal = dynamic(() => import("../home/QuoteModal"), {
 
 export default function DeferredClientOverlays() {
   const { isOpen } = useQuoteModal();
-  const [shouldRender, setShouldRender] = useState(false);
-
-  // If the context state says open, render immediately
-  useEffect(() => {
-    if (isOpen) {
-      setShouldRender(true);
-    }
-  }, [isOpen]);
+  const [preloaded, setPreloaded] = useState(false);
+  const shouldRender = isOpen || preloaded;
 
   // Set up listeners to preload the modal chunk when a user hovers or focuses on a CTA
   useEffect(() => {
@@ -44,7 +38,7 @@ export default function DeferredClientOverlays() {
         const isCta = /ขอใบเสนอราคา|ประเมินราคา|ขอรับใบเสนอราคา|ติดต่อเรา|รับคำปรึกษา|ขอคำปรึกษา|โทรเลย|แชทถาม|LINE|Request a Quote|Get a Consultation|Contact Us/i.test(text);
 
         if (isCta) {
-          setShouldRender(true);
+          setPreloaded(true);
         }
       };
 

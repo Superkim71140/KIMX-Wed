@@ -20,7 +20,8 @@ interface ViewProps {
 
 // Generate Static Params for build pre-rendering
 export async function generateStaticParams() {
-  return articles.map((article) => ({
+  // News-mapped articles live only at /news/[category]/[slug] (308 via next.config / permanentRedirect)
+  return articles.filter((article) => !article.categorySlug).map((article) => ({
     slug: article.slug,
   }));
 }
@@ -73,7 +74,7 @@ export default async function ArticleDetailView({ params }: ViewProps) {
     .slice(0, 3);
 
   // Absolute Image URL for schema
-  const imagePath = article.image || "/images/og-fallback-brand.png";
+  const imagePath = article.image || "/assets/images/kimx-web-og-1200x630.jpg";
   const absoluteImageUrl = imagePath.startsWith("http")
     ? imagePath
     : `${siteUrl}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;

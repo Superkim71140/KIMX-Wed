@@ -42,3 +42,16 @@ next-env.d.ts
 
 # google service account credentials
 /google-credentials.json
+
+# local agent skills
+.agents/ponytail-main/
+/ponytail-main/
+/ponytail-main.zip
+/KIMX_FULL_CODEBASE.md
+
+# cloudflare / opennext
+.open-next/
+.wrangler/
+cloudflare-env.d.ts
+/_unused-assets/
+verify-log.txt

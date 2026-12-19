@@ -11,14 +11,14 @@ export const COMMERCIAL_LINKS: InternalLinkTarget[] = [
     title: "บริการรับทำเว็บไซต์ธุรกิจ / บริษัท",
     description: "สร้างความน่าเชื่อถือให้องค์กรของคุณด้วยเว็บไซต์บริษัทดีไซน์พรีเมียม โครงสร้าง Technical SEO ครบครัน โหลดไว 100%",
     url: "/#services",
-    ctaText: "ดูแพ็กเกจทำเว็บ",
+    ctaText: "ดูบริการรับทำเว็บ",
     topicBadge: "รับทำเว็บไซต์"
   },
   {
-    title: "บริการปรับแต่งและทำ SEO ให้ติดหน้าแรก Google",
+    title: "แพ็กเกจทำเว็บพร้อมวางระบบ SEO ให้ติดหน้าแรก Google",
     description: "วางระบบและโครงสร้าง SEO ให้เว็บไซต์ธุรกิจของคุณเติบโตอย่างยั่งยืน เพิ่มการมองเห็นใน Google Search แบบ Organic",
-    url: "/#services",
-    ctaText: "ศึกษาบริการ SEO",
+    url: "/#pricing",
+    ctaText: "ดูแพ็กเกจและราคา SEO",
     topicBadge: "ทำ SEO"
   },
   {
@@ -83,7 +83,7 @@ export function getInternalLinksForArticle(
     categorySlug === "seo" ||
     lowercaseTags.some(t => t.includes("seo") || t.includes("google") || t.includes("ค้นหา") || t.includes("อันดับ"))
   ) {
-    addLink("/#services"); // Map to SEO service (anchor)
+    addLink("/#pricing"); // Map to SEO & pricing packages
     addLink("/portfolio/mj-express"); // It had 100/100 SEO
   }
 
@@ -96,13 +96,13 @@ export function getInternalLinksForArticle(
     addLink("/portfolio/wms");
   }
 
-  // Fallbacks: fill up to 3 links
+  // Fallbacks: fill up to 3 links with distinct commercial & portfolio targets
   const fallbacks = [
-    "/#services",
     "/portfolio/mj-express",
-    "/about",
     "/portfolio/nm18",
-    "/portfolio/wms"
+    "/portfolio/wms",
+    "/about",
+    "/#services"
   ];
 
   for (const url of fallbacks) {

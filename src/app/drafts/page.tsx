@@ -12,7 +12,7 @@ export default function DraftsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#020617] text-slate-200 p-6 md:p-12 font-sans selection:bg-[#38bdf8] selection:text-slate-900">
+    <div className="kimx-dark-section min-h-screen bg-[#020617] text-slate-200 p-6 md:p-12 font-sans selection:bg-[#38bdf8] selection:text-slate-900">
       <div className="max-w-5xl mx-auto space-y-8">
         
         <header className="space-y-2 border-b border-slate-800 pb-6">

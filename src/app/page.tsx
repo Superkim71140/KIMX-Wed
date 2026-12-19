@@ -5,7 +5,9 @@ import { buildMetadata } from "@/lib/seo";
 
 // Component Imports
 import HeroSection from "@/components/home/HeroSection";
-import TrustMetrics from "@/components/home/TrustMetrics";
+import TechStackStrip from "@/components/TechStackStrip";
+import FeatureOrbCarousel from "@/components/home/FeatureOrbCarousel";
+import PromoBanner from "@/components/home/PromoBanner";
 import SecurityPartners from "@/components/home/SecurityPartners";
 import ServicesSection from "@/components/home/ServicesSection";
 import WhyNeedWebsite from "@/components/home/WhyNeedWebsite";
@@ -21,8 +23,8 @@ import ContactSection from "@/components/home/ContactSection";
 
 // Specific SEO Metadata for Homepage
 export const metadata: Metadata = buildMetadata({
-  title: "รับทำเว็บไซต์ สมุทรสาคร | ออกแบบเว็บไซต์ SEO พร้อมระบบธุรกิจ - KIMX Web",
-  description: "KIMX Web รับทำเว็บไซต์สมุทรสาคร มหาชัย กระทุ่มแบน บ้านแพ้ว และกรุงเทพฯ ออกแบบเว็บไซต์บริษัท เว็บไซต์ธุรกิจ ระบบ E-commerce SEO และดูแลเว็บครบวงจร โทร 092-837-1926",
+  title: "รับทำเว็บไซต์ กรุงเทพฯ และปริมณฑล | ออกแบบเว็บไซต์ SEO พร้อมระบบธุรกิจ - KIMX Web",
+  description: "KIMX Web รับทำเว็บไซต์กรุงเทพฯ และปริมณฑล (นนทบุรี ปทุมธานี สมุทรปราการ และออนไลน์ทั่วประเทศ) ออกแบบเว็บไซต์บริษัท เว็บธุรกิจ E-commerce วางโครงสร้าง SEO ดูแลครบวงจร โทร 092-837-1926",
   path: "",
 });
 
@@ -42,8 +44,10 @@ export default function HomePage() {
       {/* 1. Hero Section Presentation */}
       <HeroSection />
 
-      {/* 2. Trust Metrics Strip */}
-      <TrustMetrics />
+      {/* 2. Interactive strengths carousel (replaces TrustMetrics strip) */}
+      <TechStackStrip />
+      <PromoBanner />
+      <FeatureOrbCarousel />
 
       {/* 3. Security partners logo slider */}
       <SecurityPartners />
@@ -63,14 +67,15 @@ export default function HomePage() {
       {/* Testimonials Slider Carousel */}
       <TestimonialsSection />
 
+      {/* Pricing packages — directly after social proof */}
+      <PricingSection />
+
       {/* 8. Working Process timeline */}
       <ProcessSection />
 
       {/* 9. Local SEO target area focus */}
       <LocalSEOSection />
 
-      {/* 10. Pricing packages */}
-      <PricingSection />
 
       {/* 11. Articles/Knowledge updates */}
       <ArticlesPreview />

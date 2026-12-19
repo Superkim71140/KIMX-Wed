@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, createContext, useContext } from "react";
+import React, { useEffect, useRef, useCallback, createContext, useContext } from "react";
 import { usePathname } from "next/navigation";
 import AOS from "aos";
 
@@ -36,7 +36,41 @@ export default function AOSProvider({
   const debounceTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const pendingModeRef = useRef<"soft" | "hard">("soft");
 
-  const scheduleAOSRefresh = (mode: "soft" | "hard") => {
+  const executeRefresh = useCallback(() => {
+    if (debounceTimeoutRef.current) {
+      clearTimeout(debounceTimeoutRef.current);
+      debounceTimeoutRef.current = null;
+    }
+
+    // Cancel existing RAFs
+    if (rafId1Ref.current !== null) {
+      cancelAnimationFrame(rafId1Ref.current);
+      rafId1Ref.current = null;
+    }
+    if (rafId2Ref.current !== null) {
+      cancelAnimationFrame(rafId2Ref.current);
+      rafId2Ref.current = null;
+    }
+
+    rafId1Ref.current = requestAnimationFrame(() => {
+      rafId2Ref.current = requestAnimationFrame(() => {
+        try {
+          if (pendingModeRef.current === "hard") {
+            AOS.refreshHard();
+          } else {
+            AOS.refresh();
+          }
+        } catch {
+          // Safe fallback if AOS hasn't finished initializing
+        } finally {
+          pendingModeRef.current = "soft";
+          lastRefreshTimeRef.current = Date.now();
+        }
+      });
+    });
+  }, []);
+
+  const scheduleAOSRefresh = useCallback((mode: "soft" | "hard") => {
     // Elevate to "hard" if any pending refresh is "hard"
     if (mode === "hard") {
       pendingModeRef.current = "hard";
@@ -53,41 +87,7 @@ export default function AOSProvider({
     debounceTimeoutRef.current = setTimeout(() => {
       executeRefresh();
     }, delay);
-  };
-
-  const executeRefresh = () => {
-    if (debounceTimeoutRef.current) {
-      clearTimeout(debounceTimeoutRef.current);
-      debounceTimeoutRef.current = null;
-    }
-
-    // Cancel existing RAFs
-    if (rafId1Ref.current !== null) {
-      cancelAnimationFrame(rafId1Ref.current);
-      rafId1Ref.current = null;
-    }
-    if (rafId2Ref.current !== null) {
-      cancelAnimationFrame(rafId2Ref.current);
-      rafId2Ref.current = null;
-    }
-
-    const mode = pendingModeRef.current;
-    pendingModeRef.current = "soft"; // Reset back to default soft
-
-    // Double requestAnimationFrame strategy
-    rafId1Ref.current = requestAnimationFrame(() => {
-      rafId2Ref.current = requestAnimationFrame(() => {
-        if (mode === "hard") {
-          AOS.refreshHard();
-        } else {
-          AOS.refresh();
-        }
-        lastRefreshTimeRef.current = Date.now();
-        rafId1Ref.current = null;
-        rafId2Ref.current = null;
-      });
-    });
-  };
+  }, [executeRefresh]);
 
   // Initialize AOS once
   useEffect(() => {

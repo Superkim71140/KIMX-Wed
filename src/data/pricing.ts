@@ -1,3 +1,14 @@
+/**
+ * PRICE — single source of truth for every price shown on the site, in schema and llms.txt.
+ * Change a number here and it updates everywhere.
+ */
+export const PRICE = {
+  onePage: "3,500",
+  upTo10: "3,500",
+  renewalPerYear: "1,500",
+  custom: "12,500+",
+} as const;
+
 export type PricingPlan = {
   id: string;
   name: string;
@@ -14,7 +25,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "starter",
     name: "Starter Kickoff",
-    price: "3,000",
+    price: PRICE.onePage,
     description: "เหมาะสำหรับเริ่มต้นสร้างตัวตน",
     features: [
       "เว็บไซต์ One Page (1 หน้า)",
@@ -30,7 +41,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "business",
     name: "Business Growth",
-    price: "3,500",
+    price: PRICE.upTo10,
     originalPrice: "5,500",
     description: "ยอดนิยม",
     isPopular: true,
@@ -49,7 +60,7 @@ export const pricingPlans: PricingPlan[] = [
   {
     id: "corporate",
     name: "Corporate & Custom",
-    price: "12,500+",
+    price: PRICE.custom,
     description: "ระบบอัจฉริยะสำหรับองค์กรใหญ่",
     features: [
       "ออกแบบระบบ Custom Function",

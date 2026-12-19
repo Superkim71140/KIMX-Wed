@@ -63,6 +63,13 @@ html {
   font-size: 16px;
 }
 
+/* Native smooth anchor scrolling (replaces Lenis) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html, body {
   color: #334155 !important; /* Premium Slate-700 for optimal Thai reading contrast */
   font-family: var(--font-inter), var(--font-prompt), system-ui, sans-serif;
@@ -559,6 +566,11 @@ select.custom-input option {
 
 /* --- KIMX Section Utilities --- */
 
+/* Dark sections: readable default body colour for every descendant (p, span, li…) */
+.kimx-dark-section {
+  color: #CBD5E1;
+}
+
 /* Override global h* color inside dark navy sections */
 .kimx-dark-section h1,
 .kimx-dark-section h2,
@@ -970,5 +982,31 @@ select.custom-input option {
 
   .article-reading .article-richtext p {
     margin-bottom: 2rem;
+  }
+}
+
+/* --- Type reset scope -----------------------------------------------------
+   Global h1–h6 / p / li rules are unlayered, so they override Tailwind's
+   layered utilities. Inside .kimx-type-reset we roll them back so utility sizes,
+   weights and margins apply as written. Colour rule is kept (headings #0F172A). */
+.kimx-type-reset :is(h1, h2, h3, h4, h5, h6, p, li) {
+  font-size: revert-layer;
+  font-weight: revert-layer;
+  line-height: revert-layer;
+  margin: revert-layer;
+}
+
+/* Scroll-driven reveal: CSS only, no JS, no layout shift. Off for reduced motion. */
+@keyframes kimx-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .kimx-reveal {
+      animation: kimx-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
   }
 }

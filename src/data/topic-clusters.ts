@@ -37,12 +37,12 @@ export const topicClusters: TopicCluster[] = [
       },
       {
         title: "ทำไมเว็บไซต์ธุรกิจควรมีบทความ SEO ทุกสัปดาห์?",
-        url: "/news/automotive/why-business-needs-weekly-seo-articles",
+        url: "/news/digital-business/why-business-needs-weekly-seo-articles",
         description: "วินัยสร้างเนื้อหาที่มีคุณค่าต่อผู้ใช้ช่วยดันอันดับ Google"
       },
       {
         title: "AI Search จะเปลี่ยนวิธีทำ SEO อย่างไร?",
-        url: "/news/automotive/ai-search-and-seo",
+        url: "/news/ai/ai-search-and-seo",
         description: "วิธีปรับตัวของเว็บไซต์ธุรกิจยุค AI Overviews เพื่อเอาตัวรอด"
       }
     ]
@@ -53,7 +53,7 @@ export const topicClusters: TopicCluster[] = [
     categorySlug: "web-development",
     commercialPillars: [
       {
-        title: "บริการรับทำเว็บไซต์ธุรกิจความเร็วสูง",
+        title: "แพ็กเกจและบริการรับทำเว็บไซต์ธุรกิจความเร็วสูง",
         url: "/#services",
         description: "ดีไซน์พรีเมียม วางโครงสร้าง SEO และรองรับ Core Web Vitals"
       },
@@ -65,8 +65,13 @@ export const topicClusters: TopicCluster[] = [
     ],
     educationalGuides: [
       {
+        title: "เจาะลึกเทรนด์ Web Design 2025: น้อยแต่มาก เรียบแต่โก้",
+        url: "/articles/web-design-2025",
+        description: "แนวทางออกแบบเว็บไซต์ธุรกิจให้ทันสมัย โหลดไว และปิดการขายได้จริง"
+      },
+      {
         title: "ทำไมเว็บไซต์ธุรกิจควรมีบทความ SEO ทุกสัปดาห์?",
-        url: "/news/automotive/why-business-needs-weekly-seo-articles",
+        url: "/news/digital-business/why-business-needs-weekly-seo-articles",
         description: "วิเคราะห์เชิงลึกว่าการอัปเดตสม่ำเสมอมีผลกับความเร็วบอทอย่างไร"
       }
     ]
@@ -77,21 +82,26 @@ export const topicClusters: TopicCluster[] = [
     categorySlug: "seo",
     commercialPillars: [
       {
-        title: "บริการทำ SEO เชิงลึกเพื่อธุรกิจ",
-        url: "/#services",
+        title: "แพ็กเกจทำเว็บไซต์พร้อมระบบ SEO สำหรับ SME",
+        url: "/#pricing",
         description: "เพิ่มทราฟฟิกคุณภาพ ค้นหาติดหน้าแรก Google ด้วยหลักการยั่งยืน"
       },
       {
-        title: "วิเคราะห์บริการวิจัยคีย์เวิร์ด (Keyword Research)",
-        url: "/#services",
-        description: "วางกลยุทธ์หัวข้อให้สร้างยอดขายได้จริงสำหรับธุรกิจ SME"
+        title: "กรณีศึกษา: เว็บจองคิวรถ MJ-TH Express (คะแนน SEO 100/100)",
+        url: "/portfolio/mj-express",
+        description: "ตัวอย่างการวางโครงสร้าง Technical SEO และคีย์เวิร์ดธุรกิจบริการ"
       }
     ],
     educationalGuides: [
       {
+        title: "เทคนิคทำ SEO สายขาว ให้ติดหน้าแรก Google แบบยั่งยืน",
+        url: "/articles/seo",
+        description: "คู่มือทำ SEO ตั้งแต่โครงสร้าง On-Page, Schema และคีย์เวิร์ด"
+      },
+      {
         title: "AI Search จะเปลี่ยนวิธีทำ SEO อย่างไร?",
-        url: "/news/automotive/ai-search-and-seo",
-        description: "เจาะลึกผลกระทบของ Generative AI และทราฟฟิกตกต่ำ"
+        url: "/news/ai/ai-search-and-seo",
+        description: "เจาะลึกผลกระทบของ Generative AI และ AI Overviews ต่อทราฟฟิกธุรกิจ"
       }
     ]
   }

@@ -31,7 +31,7 @@ export default function WebsiteShowcase() {
   }, [filteredItems, openModal]);
 
   return (
-    <section id="showcase" className="relative overflow-hidden py-20 sm:py-24 bg-transparent scroll-mt-20">
+    <section id="portfolio" className="relative overflow-hidden py-20 sm:py-24 bg-transparent scroll-mt-24">
       {/* Background soft glows */}
       <div className="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-sky-200/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-purple-200/10 rounded-full blur-[100px] pointer-events-none" />
@@ -87,13 +87,6 @@ export default function WebsiteShowcase() {
               ไม่พบรายการผลงานในหมวดหมู่นี้
             </div>
           )}
-        </div>
-
-        {/* View all portfolio button */}
-        <div className="mt-14 text-center" data-aos="fade-up" data-aos-delay="300">
-          <CTAButton variant="outline" size="md" href="/portfolio" className="border-sky-200 text-slate-800 hover:bg-sky-50">
-            ดูผลงานทั้งหมด
-          </CTAButton>
         </div>
 
         {/* Bottom CTA Panel */}

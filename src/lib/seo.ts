@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://kimx-wed.vercel.app").replace(/\/$/, "");
-export const defaultTitle = "รับทำเว็บไซต์ สมุทรสาคร | ออกแบบเว็บไซต์ SEO พร้อมระบบธุรกิจ - KIMX Web";
-export const defaultDescription = "KIMX Web รับทำเว็บไซต์สมุทรสาคร มหาชัย กระทุ่มแบน บ้านแพ้ว และกรุงเทพฯ ออกแบบเว็บไซต์บริษัท เว็บไซต์ธุรกิจ ระบบ E-commerce SEO และดูแลเว็บครบวงจร โทร 092-837-1926";
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://kimx-web.vercel.app").replace(/\/$/, "");
+export const defaultTitle = "รับทำเว็บไซต์ กรุงเทพฯ และปริมณฑล | ออกแบบเว็บไซต์ SEO พร้อมระบบธุรกิจ - KIMX Web";
+export const defaultDescription = "KIMX Web รับทำเว็บไซต์กรุงเทพฯ และปริมณฑล (นนทบุรี ปทุมธานี สมุทรปราการ และออนไลน์ทั่วประเทศ) ออกแบบเว็บไซต์บริษัท เว็บธุรกิจ E-commerce วางโครงสร้าง SEO ดูแลครบวงจร โทร 092-837-1926";
 
 interface MetadataInput {
   title?: string;
@@ -53,14 +53,14 @@ export function buildMetadata({
   const displayDescription = description || defaultDescription;
 
   // Resolve absolute preview image URL
-  let imageUrl = new URL("/assets/images/logo kimxwed.png", siteUrl).toString();
+  let imageUrl = new URL("/assets/images/kimx-web-og-1200x630.jpg", siteUrl).toString();
   if (image) {
     imageUrl = image.startsWith("http")
       ? image
       : new URL(image.startsWith("/") ? image : `/${image}`, siteUrl).toString();
   }
 
-  const openGraph: Record<string, any> = {
+  const openGraph: Record<string, unknown> = {
     type,
     locale: "th_TH",
     siteName: "KIMX Web",

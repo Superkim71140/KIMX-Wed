@@ -15,6 +15,17 @@ const eslintConfig = defineConfig([
     "KIMX-Wed-main/**",
     "ui-ux-pro-max-skill/**",
     ".agents/**",
+    "claude-seo/**",
+    "impeccable/**",
+    "ponytail-main/**",
+    "temp-share/**",
+    "references/**",
+    "assets/**",
+    "refactor_tailwind.js",
+    ".claude/**",
+    "_unused-assets/**",
+    ".open-next/**",
+    ".wrangler/**",
   ]),
 ]);
 

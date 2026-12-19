@@ -76,7 +76,7 @@ export default function TestimonialsSection() {
           {/* 1. Profile at top */}
           <div className="flex items-center gap-4 mb-6">
             <div className="relative w-14 h-14 rounded-full overflow-hidden shrink-0 ring-4 ring-white shadow-sm">
-              <Image src={t.avatar} alt={t.name} fill className="object-cover" />
+              <Image src={t.avatar} alt={t.name} fill sizes="56px" className="object-cover" />
             </div>
             <div className="flex flex-col text-left">
               <span className="text-slate-900 font-bold text-base tracking-tight">

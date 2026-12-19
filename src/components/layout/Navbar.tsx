@@ -12,13 +12,14 @@ import CTAButton from "../ui/CTAButton";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
   const pathname = usePathname();
   const { openModal } = useQuoteModal();
 
   const navLinks = [
     { name: "หน้าหลัก", href: "/" },
     { name: "บริการ", href: "/#services" },
-    { name: "ผลงาน", href: "/portfolio" },
+    { name: "ผลงาน", href: "/#portfolio" },
     { name: "แพ็กเกจราคา", href: "/#pricing" },
     { name: "บทความ", href: "/articles" },
     { name: "ไอที", href: "/news" },
@@ -29,15 +30,60 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
+  const scrollPageToTop = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    document.documentElement.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    if (document.body.scrollTop > 0) {
+      document.body.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const wasMobileOpen = isOpen;
+    closeMobileMenu();
+    setActiveHash("");
+
+    if (pathname === "/") {
+      e.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      if (wasMobileOpen) {
+        // Wait for drawer close effect cleanup to restore body scroll before scrolling to top.
+        requestAnimationFrame(() => {
+          requestAnimationFrame(scrollPageToTop);
+        });
+      } else {
+        scrollPageToTop();
+      }
+    }
+  };
+
+  const handleNavClick = (href: string, e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (href === "/") {
+      handleHomeClick(e);
+      return;
+    }
+    closeMobileMenu();
+    if (href.startsWith("/#")) {
+      setActiveHash(href.slice(1));
+    } else {
+      setActiveHash("");
+    }
+  };
+
   const handleLinkClick = () => {
     closeMobileMenu();
   };
 
   const isActive = (href: string) => {
-    if (href === "/portfolio" && pathname.startsWith("/portfolio")) return true;
+    if (href === "/#portfolio" && pathname.startsWith("/portfolio/")) return true;
     if (href === "/articles" && pathname.startsWith("/articles")) return true;
     if (href === "/news" && pathname.startsWith("/news")) return true;
-    if (href === "/" && pathname === "/") return true;
+    if (pathname === "/" && href.startsWith("/#")) {
+      return activeHash === href.slice(1);
+    }
+    if (href === "/" && pathname === "/") return activeHash === "";
     return false;
   };
 
@@ -81,7 +127,13 @@ export default function Navbar() {
           {/* Inner Navigation Wrapper */}
           <div className="flex items-center justify-between">
             {/* Logo Badge */}
-            <Link href="/" className="flex items-center gap-1 group">
+            <Link
+              href="/"
+              scroll={true}
+              onClick={handleHomeClick}
+              aria-label="KIMX Web กลับหน้าหลัก"
+              className="flex items-center gap-1 group cursor-pointer"
+            >
               <span className="text-xl sm:text-2xl font-extrabold tracking-wider text-white">
                 KIMX
                 <span className="text-[#14B8A6] ml-1 italic inline-block transition-transform duration-300 group-hover:scale-110">
@@ -91,12 +143,14 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-1" aria-label="เมนูหลัก">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative px-4 py-1.5 text-sm transition-all duration-300 ${
+                  scroll={link.href === "/" ? true : undefined}
+                  onClick={(e) => handleNavClick(link.href, e)}
+                  className={`relative px-4 py-1.5 text-sm transition-all duration-300 cursor-pointer ${
                     isActive(link.href)
                       ? "text-[#14B8A6] font-bold drop-shadow-[0_0_8px_rgba(20,184,166,0.5)]"
                       : "text-slate-400 font-medium hover:text-white"
@@ -179,12 +233,18 @@ export default function Navbar() {
             >
               {/* Header of Drawer: Close button + Logo */}
               <div className="sticky top-0 z-10 flex min-h-20 items-center justify-between border-b border-slate-100 bg-white/95 px-6 backdrop-blur-xl">
-                <span className="text-xl font-extrabold tracking-wider text-slate-950">
+                <Link
+                  href="/"
+                  scroll={true}
+                  onClick={handleHomeClick}
+                  aria-label="KIMX Web กลับหน้าหลัก"
+                  className="text-xl font-extrabold tracking-wider text-slate-950 cursor-pointer"
+                >
                   KIMX
                   <span className="text-[#14B8A6] ml-1 italic">
                     Web
                   </span>
-                </span>
+                </Link>
                 <button
                   onClick={closeMobileMenu}
                   type="button"
@@ -204,8 +264,9 @@ export default function Navbar() {
                   <Link
                     key={link.name}
                     href={link.href}
-                    onClick={handleLinkClick}
-                    className={`flex min-h-12 items-center rounded-xl px-4 py-3 text-base font-semibold transition-colors duration-300 ${
+                    scroll={link.href === "/" ? true : undefined}
+                    onClick={(e) => handleNavClick(link.href, e)}
+                    className={`flex min-h-12 items-center rounded-xl px-4 py-3 text-base font-semibold transition-colors duration-300 cursor-pointer ${
                       isActive(link.href)
                         ? "bg-teal-50 text-teal-600 font-bold"
                         : "text-slate-700 hover:bg-slate-50 hover:text-teal-600"

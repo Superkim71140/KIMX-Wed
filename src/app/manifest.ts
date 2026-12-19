@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "รับทำเว็บไซต์ ออกแบบดีไซน์ วางระบบธุรกิจ และการตลาดออนไลน์ SEO ครบวงจร",
     start_url: "/",
     display: "standalone",
-    background_color: "#0f172a",
-    theme_color: "#38bdf8",
+    background_color: "#F8FAFC",
+    theme_color: "#14B8A6",
     icons: [
       {
         src: "/web-app-manifest-192x192.png",

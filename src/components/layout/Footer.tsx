@@ -1,193 +1,124 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import Container from "../ui/Container";
+import FooterHomeLink from "./FooterHomeLink";
 
-const FacebookIcon = ({ size = 16, className = "" }: { size?: number; className?: string }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={`lucide lucide-facebook ${className}`}
-  >
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-  </svg>
-);
+type FooterLink = { label: string; href: string; external?: boolean };
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "บริการ",
+    links: [
+      { label: "รับทำเว็บไซต์", href: "/services/website-agency" },
+      { label: "รับทำเว็บไซต์บริษัท", href: "/services/corporate-website" },
+      { label: "รับทำเว็บไซต์ขนส่ง", href: "/services/transport-website" },
+      { label: "รับทำเว็บไซต์โรงงาน", href: "/services/factory-website" },
+      { label: "รับทำ Landing Page", href: "/services/landing-page" },
+      { label: "รับทำเว็บไซต์ขายของออนไลน์", href: "/services/ecommerce-website" },
+      { label: "ดูแลเว็บไซต์และ SEO", href: "/services/website-care-seo" },
+    ],
+  },
+  {
+    title: "บริการเสริม",
+    links: [
+      { label: "รับทำเว็บไซต์ WordPress", href: "/services/wordpress-website" },
+      { label: "รับออกแบบโลโก้บริษัท", href: "/services/logo-design" },
+      { label: "ออกแบบกราฟิกโซเชียลมีเดีย", href: "/services/social-media-graphic" },
+      { label: "ออกแบบ Company Profile", href: "/services/company-profile" },
+    ],
+  },
+  {
+    title: "บริษัท",
+    links: [
+      { label: "เกี่ยวกับเรา", href: "/about" },
+      { label: "ผลงานของเรา", href: "/#portfolio" },
+      { label: "ร่วมงานกับเรา", href: "/about#work-with-us" },
+      { label: "พื้นที่ให้บริการ", href: "/areas" },
+      { label: "ติดต่อเรา", href: "/#contact" },
+    ],
+  },
+  {
+    title: "ทรัพยากร",
+    links: [
+      { label: "แพ็กเกจราคา", href: "/#pricing" },
+      { label: "บทความคลังความรู้", href: "/articles" },
+      { label: "ข่าวไอทีและ AI", href: "/news" },
+    ],
+  },
+];
+
+const linkClass =
+  "rounded-sm text-sm text-[#CBD5E1]! transition-colors duration-200 hover:text-[#5EEAD4]! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#5EEAD4]";
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-gradient-to-b from-slate-900 via-slate-950 to-slate-950 text-slate-400 overflow-hidden border-t border-slate-800/50 pt-16 z-10 kimx-dark-section">
-      {/* Decorative Orbs */}
-      <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-teal-500/10 rounded-full blur-[120px] pointer-events-none -translate-x-1/2 -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none translate-x-1/3 translate-y-1/3" />
-
-      <Container className="relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 mb-12">
-          {/* Brand Col */}
-          <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="flex items-center gap-1 group">
-              <span className="text-[11px] uppercase font-bold tracking-[0.15em] text-slate-400">
-                KIMX
-                <span className="text-teal-500 ml-1 italic inline-block transition-transform duration-500 group-hover:scale-110">
-                  Web
-                </span>
-              </span>
-            </Link>
-            <p className="text-slate-200 text-sm font-light leading-relaxed max-w-sm">
-              เราออกแบบและพัฒนาเว็บไซต์คุณภาพสูง โหลดไว ปลอดภัย และวางโครงสร้าง SEO ตั้งแต่เริ่มต้น เพื่อช่วยให้ธุรกิจไทยและธุรกิจในสมุทรสาครเติบโตบนโลกออนไลน์ได้อย่างมีประสิทธิภาพและยั่งยืน
+    <footer className="kimx-dark-section kimx-type-reset relative z-10 overflow-hidden bg-gradient-to-b from-[#0F172A] via-[#0B1220] to-[#070B14]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(40%_100%_at_15%_0%,rgba(20,184,166,0.15),transparent_70%),radial-gradient(35%_90%_at_85%_0%,rgba(14,165,233,0.10),transparent_70%)]"
+      />
+      <Container className="relative">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 py-14 sm:py-16 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] lg:gap-x-10">
+          {/* Brand */}
+          <div className="col-span-2 lg:col-span-1">
+            <FooterHomeLink
+              className="inline-block text-xl font-extrabold tracking-tight text-white! cursor-pointer"
+              ariaLabel="KIMX Web หน้าหลัก"
+            >
+              KIMX <span className="italic text-[#5EEAD4]!">Web</span>
+            </FooterHomeLink>
+            <p className="mt-4 max-w-xs text-sm leading-[1.75] text-[#CBD5E1]!">
+              รับทำเว็บไซต์กรุงเทพฯ และปริมณฑล (ออนไลน์ทั่วประเทศ) เขียนด้วยโค้ดจริง เร็วตั้งแต่โครงสร้าง
+              พร้อมให้ Google กับ AI ค้นเจอ และดูแลต่อหลังส่งมอบ
             </p>
-            <div className="flex items-center gap-2 text-slate-200 text-xs font-light">
-              <MapPin size={14} className="text-teal-400 flex-shrink-0" />
-              <span>พื้นที่หลัก: สมุทรสาคร (มหาชัย, กระทุ่มแบน, บ้านแพ้ว) กรุงเทพฯ และปริมณฑล</span>
-            </div>
+            <a
+              href={siteConfig.lineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex h-11 items-center gap-1.5 rounded-full bg-white px-5 text-sm font-semibold leading-none text-[#0F172A]! transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-teal-300 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none">
+              เริ่มโปรเจกต์ <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-3 space-y-4">
-            <h3 className="text-slate-400 font-bold text-[11px] uppercase tracking-[0.15em] mb-4">ลิงก์เมนู</h3>
-            <ul className="space-y-2 text-sm text-slate-400 font-light">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors duration-500">
-                  หน้าหลัก
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors duration-500">
-                  เกี่ยวกับเรา
-                </Link>
-              </li>
-              <li>
-                <Link href="/#services" className="hover:text-white transition-colors duration-500">
-                  บริการของเรา
-                </Link>
-              </li>
-              <li>
-                <Link href="/portfolio" className="hover:text-white transition-colors duration-500">
-                  ผลงานของเรา
-                </Link>
-              </li>
-              <li>
-                <Link href="/#pricing" className="hover:text-white transition-colors duration-500">
-                  ราคาแพ็กเกจ
-                </Link>
-              </li>
-              <li>
-                <Link href="/articles" className="hover:text-white transition-colors duration-500">
-                  บทความคลังความรู้
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Col */}
-          <div className="md:col-span-4 space-y-4">
-            <h3 className="text-slate-400 font-bold text-[11px] uppercase tracking-[0.15em] mb-4">ช่องทางการติดต่อ</h3>
-            <ul className="space-y-3 text-sm text-slate-400 font-light">
-              <li className="flex items-center gap-3">
-                <a
-                  href={siteConfig.telephoneRaw}
-                  className="flex items-center gap-3 hover:text-white transition-colors duration-500"
-                >
-                  <Phone size={16} className="text-teal-400 shrink-0" />
-                  <span>{siteConfig.telephone}</span>
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <a
-                  href={siteConfig.lineUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 hover:text-white transition-colors duration-500"
-                >
-                  <Image src="/line-ar21.svg" alt="LINE" width={36} height={36} className="w-5.5 h-5.5 object-contain shrink-0 drop-shadow-sm" />
-                  <span>LINE: {siteConfig.lineId}</span>
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <a
-                  href={siteConfig.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 hover:text-white transition-colors duration-500"
-                >
-                  <FacebookIcon size={16} className="text-teal-400 shrink-0" />
-                  <span>Facebook: {siteConfig.facebookName}</span>
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <a
-                  href={siteConfig.emailRaw}
-                  className="flex items-center gap-3 hover:text-white transition-colors duration-500"
-                >
-                  <Mail size={16} className="text-teal-400 shrink-0" />
-                  <span>{siteConfig.email}</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-white">{col.title}</h2>
+              <ul className="m-0 mt-4 list-none space-y-2.5 p-0">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className={linkClass}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        {/* Dynamic SEO HTML Sitemap Category Matrix */}
-        <div className="border-t border-slate-800/40 pt-10 pb-2 mt-8">
-          <div className="flex flex-col gap-4">
-            <h4 className="text-slate-400 font-bold text-[10px] uppercase tracking-[0.15em] mb-1">
-              ข่าวสารและบทความแยกตามหมวดหมู่
-            </h4>
-            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-x-4 gap-y-3 text-xs font-light text-slate-400">
-              {[
-                { slug: "ai", label: "ข่าว AI" },
-                { slug: "phone", label: "โทรศัพท์" },
-                { slug: "game", label: "เกมส์" },
-                { slug: "tech", label: "Tech Update" },
-                { slug: "automotive", label: "ยานยนต์" },
-                { slug: "cyber-security", label: "Cyber Security" },
-                { slug: "digital-business", label: "ธุรกิจดิจิทัล" },
-                { slug: "how-to", label: "How-to" }
-              ].map((cat) => (
-                <Link
-                  key={cat.slug}
-                  href={`/news/${cat.slug}`}
-                  className="hover:text-white transition-colors duration-300 ease-out font-sans"
-                >
-                  {cat.label}
-                </Link>
-              ))}
-            </div>
-          </div>
+        {/* Legal bar */}
+        <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-[#94A3B8]! sm:flex-row sm:items-center sm:justify-between">
+          <p>© {year} {siteConfig.brandNameFull}</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href={siteConfig.telephoneRaw} className="text-[#94A3B8]! hover:text-[#5EEAD4]!">
+              โทร {siteConfig.telephone}
+            </a>
+            <a href={siteConfig.lineUrl} target="_blank" rel="noopener noreferrer" className="text-[#94A3B8]! hover:text-[#5EEAD4]!">
+              LINE {siteConfig.lineId}
+            </a>
+            <a href={siteConfig.facebookUrl} target="_blank" rel="noopener noreferrer" className="text-[#94A3B8]! hover:text-[#5EEAD4]!">
+              Facebook: {siteConfig.facebookName}
+            </a>
+            <a href={siteConfig.emailRaw} className="text-[#94A3B8]! hover:text-[#5EEAD4]!">
+              {siteConfig.email}
+            </a>
+          </p>
         </div>
       </Container>
-
-      {/* Copyright Bottom Bar */}
-      <div className="border-t border-slate-800/50 bg-transparent py-6 mt-12 relative z-10">
-        <Container>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-slate-500 text-[11px] font-light tracking-wide">
-              &copy; {currentYear} {siteConfig.brandNameFull}. All Rights Reserved.
-            </p>
-            <div className="flex items-center gap-4 text-slate-500 text-[11px]">
-              <Link href="/" className="text-slate-500 hover:text-white transition-colors duration-500 ease-out tracking-wide font-light">
-                นโยบายความเป็นส่วนตัว
-              </Link>
-              <span className="text-slate-700">|</span>
-              <Link href="/about" className="text-slate-500 hover:text-white transition-colors duration-500 ease-out tracking-wide font-light">
-                ติดต่อร่วมงาน
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </div>
     </footer>
   );
 }

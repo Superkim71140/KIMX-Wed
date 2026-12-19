@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Article } from "@/data/articles";
+import { siteConfig } from "@/data/site";
 import ArticleTrustBar from "./ArticleTrustBar";
 import Container from "../ui/Container";
 
@@ -58,16 +59,16 @@ export default function ArticleHero({ article }: ArticleHeroProps) {
         {/* 5. Facebook CTA */}
         <div className="mb-10">
           <a
-            href="https://www.facebook.com/profile.php?id=61588114826420"
+            href={siteConfig.facebookUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#0674E8] text-white px-5 py-2.5 rounded-full text-sm font-bold transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(6,116,232,0.3)] cursor-pointer font-sans"
-            aria-label="ติดตาม KIMX บน Facebook"
+            aria-label={`ติดตาม ${siteConfig.facebookName} บน Facebook`}
           >
             <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
               <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
             </svg>
-            <span>ติดตาม KIMX บน Facebook</span>
+            <span>ติดตาม {siteConfig.facebookName}</span>
           </a>
         </div>
       </Container>
@@ -87,8 +88,8 @@ export default function ArticleHero({ article }: ArticleHeroProps) {
               src={article.image}
               alt={article.imageAlt || article.title}
               fill
-              priority={true}
               loading="eager"
+              fetchPriority="high"
               className="object-contain w-full h-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-102"
               sizes="(max-width: 768px) 100vw, 768px"
             />

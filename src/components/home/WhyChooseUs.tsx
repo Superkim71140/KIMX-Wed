@@ -5,6 +5,7 @@ import { Star, CheckCircle2 } from "lucide-react";
 import Container from "../ui/Container";
 import { useQuoteModal } from "@/context/QuoteModalContext";
 import Image from "next/image";
+import { PRICE } from "@/data/pricing";
 
 export default function WhyChooseUs() {
   const { openModal } = useQuoteModal();
@@ -21,7 +22,7 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section id="pricing" className="relative py-24 sm:py-32 bg-transparent overflow-hidden scroll-mt-20">
+    <section id="why-us" className="relative py-24 sm:py-32 bg-transparent overflow-hidden scroll-mt-20">
       {/* Background Soft Glows */}
       <div className="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-sky-200/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-purple-200/10 rounded-full blur-[100px] pointer-events-none" />
@@ -81,9 +82,9 @@ export default function WhyChooseUs() {
             <div className="mt-10 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-6">
               <div className="flex flex-col text-center sm:text-left">
                 <span className="text-5xl font-black tracking-tighter text-transparent bg-clip-text bg-linear-to-br from-slate-900 to-slate-600">
-                  ฿3,500
+                  ฿{PRICE.onePage}
                 </span>
-                <span className="text-slate-500 font-medium text-[13px] mt-1.5">(รายปีถัดไป ปีละ 1,500 บาท)</span>
+                <span className="text-slate-500 font-medium text-[13px] mt-1.5">(รายปีถัดไป ปีละ {PRICE.renewalPerYear} บาท)</span>
               </div>
               <button 
                 onClick={openModal}

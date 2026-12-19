@@ -3,7 +3,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { X, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { useQuoteModal } from "@/context/QuoteModalContext";
+import Image from "next/image";
+import { siteConfig } from "@/data/site";
 import CTAButton from "../ui/CTAButton";
+
+const fieldCls =
+  "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] transition-[border-color,box-shadow] duration-200 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20";
+const labelCls = "mb-1.5 block text-sm font-medium text-[#334155]";
 
 export default function QuoteModal() {
   const { isOpen, closeModal } = useQuoteModal();
@@ -98,7 +104,7 @@ export default function QuoteModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-sky-100 bg-[#f8fbff] shadow-[0_30px_90px_rgba(20,125,255,0.15)] transition-all duration-300 flex flex-col max-h-[90vh]"
+        className="kimx-type-reset relative w-full max-w-lg overflow-hidden rounded-2xl border border-sky-100 bg-[#f8fbff] shadow-[0_30px_90px_rgba(20,125,255,0.15)] transition-all duration-300 flex flex-col max-h-[90vh]"
       >
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-sky-100 p-5">
@@ -106,7 +112,6 @@ export default function QuoteModal() {
             id="modal-title"
             className="text-lg font-bold text-slate-900 flex items-center gap-2"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-primary-glow animate-pulse" />
             ขอใบเสนอราคาโปรเจกต์
           </h3>
           <button
@@ -147,48 +152,51 @@ export default function QuoteModal() {
                 </div>
               )}
 
-              {/* Name input */}
-              <div className="relative">
-                <div className="form-floating">
-                  <input
-                    ref={firstInputRef}
-                    type="text"
-                    id="modal-name"
-                    required
-                    className="form-control custom-input w-full p-4 text-sm"
-                    placeholder="ชื่อผู้ติดต่อ / บริษัท"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                  />
-                  <label htmlFor="modal-name">ชื่อของคุณ / บริษัท</label>
-                </div>
+              {/* Name */}
+              <div>
+                <label htmlFor="modal-name" className={labelCls}>
+                  ชื่อของคุณ / บริษัท <span className="text-[#0F766E]">*</span>
+                </label>
+                <input
+                  ref={firstInputRef}
+                  type="text"
+                  id="modal-name"
+                  required
+                  autoComplete="name"
+                  className={fieldCls}
+                  placeholder="เช่น คุณสมชาย / บริษัท ABC"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
               </div>
 
-              {/* Phone input */}
-              <div className="relative">
-                <div className="form-floating">
-                  <input
-                    type="tel"
-                    id="modal-phone"
-                    required
-                    className="form-control custom-input w-full p-4 text-sm"
-                    placeholder="เบอร์โทรศัพท์ติดต่อ"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                  />
-                  <label htmlFor="modal-phone">เบอร์โทรศัพท์ติดต่อ</label>
-                </div>
+              {/* Phone */}
+              <div>
+                <label htmlFor="modal-phone" className={labelCls}>
+                  เบอร์โทรศัพท์ติดต่อ <span className="text-[#0F766E]">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="modal-phone"
+                  required
+                  autoComplete="tel"
+                  inputMode="tel"
+                  className={fieldCls}
+                  placeholder="08x-xxx-xxxx"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Project type */}
                 <div className="flex flex-col">
-                  <label htmlFor="modal-type" className="text-xs text-text-muted mb-2 ml-1">
+                  <label htmlFor="modal-type" className={labelCls}>
                     ประเภทโปรเจกต์
                   </label>
                   <select
                     id="modal-type"
-                    className="custom-input p-3 text-sm"
+                    className={fieldCls}
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
                   >
@@ -203,17 +211,17 @@ export default function QuoteModal() {
 
                 {/* Budget */}
                 <div className="flex flex-col">
-                  <label htmlFor="modal-budget" className="text-xs text-text-muted mb-2 ml-1">
+                  <label htmlFor="modal-budget" className={labelCls}>
                     งบประมาณ (Budget)
                   </label>
                   <select
                     id="modal-budget"
-                    className="custom-input p-3 text-sm"
+                    className={fieldCls}
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
                   >
                     <option value="" disabled>เลือกช่วงงบประมาณ...</option>
-                    <option value="3,000 - 10,000 บาท">3,000 - 10,000 บาท (Starter)</option>
+                    <option value="3,500 - 10,000 บาท">3,500 - 10,000 บาท (Starter)</option>
                     <option value="10,000 - 20,000 บาท">10,000 - 20,000 บาท (Business)</option>
                     <option value="20,000 - 30,000 บาท">20,000 - 30,000 บาท (Advanced)</option>
                     <option value="30,000 บาท ขึ้นไป">30,000 บาท ขึ้นไป (Custom)</option>
@@ -222,18 +230,18 @@ export default function QuoteModal() {
               </div>
 
               {/* Detail */}
-              <div className="relative">
-                <div className="form-floating">
-                  <textarea
-                    id="modal-detail"
-                    className="form-control custom-input w-full p-4 text-sm"
-                    style={{ height: "100px" }}
-                    placeholder="รายละเอียดฟังก์ชัน"
-                    value={detail}
-                    onChange={(e) => setDetail(e.target.value)}
-                  />
-                  <label htmlFor="modal-detail">ฟังก์ชันที่ต้องการ / เว็บตัวอย่างที่ชอบ (Ref.)</label>
-                </div>
+              <div>
+                <label htmlFor="modal-detail" className={labelCls}>
+                  ฟังก์ชันที่ต้องการ / เว็บตัวอย่างที่ชอบ (Ref.)
+                </label>
+                <textarea
+                  id="modal-detail"
+                  rows={3}
+                  className={`${fieldCls} resize-y`}
+                  placeholder="เช่น ระบบจองคิว, หน้าตารางราคา, ลิงก์เว็บที่ชอบ"
+                  value={detail}
+                  onChange={(e) => setDetail(e.target.value)}
+                />
               </div>
 
               {/* Submit */}
@@ -256,9 +264,25 @@ export default function QuoteModal() {
                     </>
                   )}
                 </CTAButton>
-                <span className="block mt-2 text-[10px] text-text-muted">
+                <span className="mt-2 block text-xs text-[#64748B]">
                   *เราจะติดต่อกลับเพื่อเสนอข้อเสนอที่คุ้มค่าที่สุดสำหรับคุณ
                 </span>
+
+                <div className="my-4 flex items-center gap-3 text-xs text-[#64748B]" aria-hidden="true">
+                  <span className="h-px grow bg-slate-200" />
+                  หรือ
+                  <span className="h-px grow bg-slate-200" />
+                </div>
+
+                <a
+                  href={siteConfig.lineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#06C755] px-6 text-sm font-semibold leading-none text-[#052E16] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06C755] motion-reduce:transition-none"
+                >
+                  <Image src="/line-ar21.svg" alt="" width={36} height={18} className="h-5 w-auto shrink-0" />
+                  คุยผ่าน LINE โดยตรง ({siteConfig.lineId})
+                </a>
               </div>
             </form>
           )}

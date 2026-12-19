@@ -1,5 +1,9 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const ARTICLES_FILE = path.join(__dirname, '../src/data/articles.ts');
 const NEWS_FILE = path.join(__dirname, '../src/data/news.ts');
@@ -63,7 +67,7 @@ try {
   console.error('Error reading portfolio:', e);
 }
 
-const siteUrl = 'https://kimx-wed.vercel.app'; // Target sitemap mock domain
+const siteUrl = 'https://kimx-web.vercel.app'; // Target sitemap domain
 const urls = [];
 
 // Static routes
@@ -72,6 +76,27 @@ urls.push(`${siteUrl}/about`);
 urls.push(`${siteUrl}/articles`);
 urls.push(`${siteUrl}/portfolio`);
 urls.push(`${siteUrl}/news`);
+urls.push(`${siteUrl}/areas`);
+
+// Provincial area pages
+["samut-sakhon", "bangkok", "nonthaburi", "pathum-thani", "samut-prakan"].forEach(prov => {
+  urls.push(`${siteUrl}/areas/${prov}`);
+});
+
+// Dedicated service pages
+[
+  "website-agency",
+  "corporate-website",
+  "factory-website",
+  "ecommerce-website",
+  "wordpress-website",
+  "landing-page",
+  "logo-design",
+  "social-media-graphic",
+  "company-profile",
+].forEach(svc => {
+  urls.push(`${siteUrl}/services/${svc}`);
+});
 
 // Dynamic articles (only evergreen ones, matching sitemap.ts filter logic)
 articles.forEach(art => {

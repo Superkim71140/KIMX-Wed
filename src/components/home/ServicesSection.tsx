@@ -111,32 +111,42 @@ export default function ServicesSection() {
           ))}
         </div>
 
-        {/* Bottom CTA Capsule Bar */}
-        <div data-aos="fade-up" data-aos-delay="200" className="w-full max-w-5xl mx-auto mt-12 px-4 relative z-10">
-          <div
-            className="w-full rounded-full bg-linear-to-r from-teal-500/5 to-cyan-500/5 border border-slate-200/60 px-6 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-xs hover:shadow-sm hover:border-slate-300 transition-colors duration-300"
-          >
-            <div className="text-slate-700 font-bold text-xs sm:text-sm text-center md:text-left flex items-center gap-2">
-              <span>ยังไม่แน่ใจว่าต้องใช้บริการไหน? ให้เราช่วยวิเคราะห์ความต้องการและโครงสร้างเว็บฟรี</span>
-            </div>
-            <div className="flex items-center gap-4 shrink-0 justify-center w-full md:w-auto">
-              <button
-                type="button"
-                onClick={openModal}
-                className="text-[#14b8a6] font-extrabold text-xs sm:text-sm whitespace-nowrap hover:underline cursor-pointer focus-visible:outline-2"
-              >
-                ขอใบเสนอราคาด่วนที่นี่ →
-              </button>
-              <div className="h-4 w-px bg-slate-200 hidden md:block" />
-              <a
-                href={siteConfig.lineUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white text-xs font-bold shadow-xs hover:shadow-md transition-transform duration-300 hover:scale-105 active:scale-95 whitespace-nowrap cursor-pointer shrink-0"
-              >
-                <Image src="/line-ar21.svg" alt="LINE" width={16} height={16} className="w-4 h-4 object-contain inline shrink-0" />
-                <span>คุยไลน์ด่วน</span>
-              </a>
+        {/* Consultation card */}
+        <div className="kimx-type-reset relative z-10 mx-auto mt-14 w-full max-w-5xl">
+          <div className="kimx-dark-section relative overflow-hidden rounded-3xl border border-slate-800 bg-[#0F172A] px-6 py-8 sm:px-10 sm:py-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_80%_at_0%_0%,rgba(20,184,166,0.15),transparent_70%),radial-gradient(40%_70%_at_100%_100%,rgba(14,165,233,0.10),transparent_70%)]"
+            />
+            <div className="relative flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+              <div className="max-w-xl">
+                <span className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-wider text-teal-300!">
+                  <span className="h-[2px] w-5 rounded-full bg-teal-400" aria-hidden="true" />
+                  ปรึกษาฟรี ไม่มีค่าใช้จ่าย
+                </span>
+                <h3 className="mt-4 text-2xl font-bold leading-snug tracking-tight sm:text-[1.7rem]">ยังไม่แน่ใจว่าต้องใช้บริการไหน?</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-300!">
+                  ให้เราช่วยวิเคราะห์ความต้องการและโครงสร้างเว็บฟรี ก่อนตัดสินใจ
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={openModal}
+                  className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-white px-6 py-2.5 text-sm font-semibold leading-none text-[#0F172A] transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+                >
+                  ขอใบเสนอราคาด่วน <span aria-hidden="true">→</span>
+                </button>
+                <a
+                  href={siteConfig.lineUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#06C755] px-6 py-2.5 text-sm font-semibold leading-none text-[#052E16]! transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#06C755] motion-reduce:transition-none"
+                >
+                  <Image src="/line-ar21.svg" alt="" width={36} height={18} className="h-4 w-auto shrink-0" />
+                  คุยไลน์ด่วน
+                </a>
+              </div>
             </div>
           </div>
         </div>

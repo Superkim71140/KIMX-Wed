@@ -16,6 +16,25 @@ function sanitizeUrl(url: string): string {
 }
 
 async function run() {
+  // Safety guard: Google Indexing API v3 is strictly limited to JobPosting and BroadcastEvent URLs.
+  // Submitting standard commercial/article URLs in bulk risks quota rejection or spam flags.
+  const isConfirmed =
+    process.argv.includes("--confirm-indexing-api") ||
+    process.env.ALLOW_BULK_INDEXING === "true";
+
+  if (!isConfirmed) {
+    console.warn(
+      "\x1b[33m[SAFETY GUARD] Google Indexing API v3 is strictly for JobPosting and BroadcastEvent pages.\x1b[0m"
+    );
+    console.warn(
+      "For standard agency, portfolio, and article URLs, submit your sitemap in Google Search Console and use manual URL Inspection for top priority pages (see docs/gsc-priority-urls.md)."
+    );
+    console.warn(
+      "If you explicitly intend to run this against eligible URLs, re-run with --confirm-indexing-api or ALLOW_BULK_INDEXING=true."
+    );
+    process.exit(0);
+  }
+
   const baseUrl = siteUrl.endsWith("/") ? siteUrl.slice(0, -1) : siteUrl;
 
   // Extract all paths matching sitemap.ts logic
@@ -82,12 +101,13 @@ async function run() {
     process.exit(1);
   }
 
-  let creds;
+  let creds: { client_email?: string; private_key?: string };
   try {
     creds = JSON.parse(fs.readFileSync(credentialsPath, "utf8"));
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
     console.error(
-      `\x1b[31m[ERROR] Failed to parse google-credentials.json: ${err.message}\x1b[0m`
+      `\x1b[31m[ERROR] Failed to parse google-credentials.json: ${msg}\x1b[0m`
     );
     process.exit(1);
   }
@@ -147,9 +167,10 @@ async function run() {
           `\x1b[31m[ERROR] ${progress} Failed to Dispatch Indexing for: ${url} (HTTP ${res.status})\x1b[0m`
         );
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       failureCount++;
-      const errMsg = error.response?.data?.error?.message || error.message || error;
+      const errObj = error as { response?: { data?: { error?: { message?: string } } }; message?: string };
+      const errMsg = errObj?.response?.data?.error?.message || errObj?.message || String(error);
       console.error(
         `\x1b[31m[ERROR] ${progress} Failed to Dispatch Indexing for: ${url} - ${errMsg}\x1b[0m`
       );

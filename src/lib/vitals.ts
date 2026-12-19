@@ -8,19 +8,23 @@ export interface WebVitalsMetric {
   deviceClass: "desktop" | "mobile" | "unknown";
 }
 
-export function validateWebVitalsMetric(payload: any): payload is WebVitalsMetric {
+export function validateWebVitalsMetric(payload: unknown): payload is WebVitalsMetric {
   if (!payload || typeof payload !== "object") return false;
+  const p = payload as Record<string, unknown>;
   const names = ["CLS", "FCP", "FID", "INP", "LCP", "TTFB"];
   const ratings = ["good", "needs-improvement", "poor"];
   const deviceClasses = ["desktop", "mobile", "unknown"];
 
   return (
-    typeof payload.id === "string" &&
-    names.includes(payload.name) &&
-    typeof payload.value === "number" &&
-    ratings.includes(payload.rating) &&
-    typeof payload.delta === "number" &&
-    typeof payload.pathname === "string" &&
-    deviceClasses.includes(payload.deviceClass)
+    typeof p.id === "string" &&
+    typeof p.name === "string" &&
+    names.includes(p.name) &&
+    typeof p.value === "number" &&
+    typeof p.rating === "string" &&
+    ratings.includes(p.rating) &&
+    typeof p.delta === "number" &&
+    typeof p.pathname === "string" &&
+    typeof p.deviceClass === "string" &&
+    deviceClasses.includes(p.deviceClass)
   );
 }

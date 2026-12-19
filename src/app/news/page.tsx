@@ -18,8 +18,7 @@ export const metadata: Metadata = buildMetadata({
 
 export const revalidate = 86400;
 
-import { getCategoryColorStyles, renderArticleCover } from "@/lib/news-presentation";
-export { getCategoryColorStyles, renderArticleCover };
+import { renderArticleCover } from "@/lib/news-presentation";
 
 export default function NewsHubPage() {
   const articles = getArticleRegistry();
@@ -43,7 +42,7 @@ export default function NewsHubPage() {
       "name": "KIMX Web Agency",
       "logo": {
         "@type": "ImageObject",
-        "url": `${siteUrl}/assets/images/logo%20kimxwed.png`
+        "url": `${siteUrl}/assets/images/kimx-web-logo-512.png`
       }
     },
     "mainEntity": {
@@ -68,8 +67,8 @@ export default function NewsHubPage() {
       {/* Adjust paddingTop for Apple-tier spacing to clear navbar cleanly */}
       <div className="relative overflow-x-clip bg-transparent pt-24 pb-24">
         {/* Decorative tech background lines/glow - Ultra Minimalist (5% opacity) */}
-        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[800px] h-[400px] bg-sky-200/5 rounded-full blur-[120px] pointer-events-none -z-10" />
-        <div className="absolute bottom-20 right-10 w-[500px] h-[500px] bg-slate-200/10 rounded-full blur-[150px] pointer-events-none -z-10" />
+        <div className="absolute top-0 left-1/4 -translate-x-1/2 w-200 h-100 bg-sky-200/5 rounded-full blur-[120px] pointer-events-none -z-10" />
+        <div className="absolute bottom-20 right-10 w-125 h-125 bg-slate-200/10 rounded-full blur-[150px] pointer-events-none -z-10" />
 
         {/* ===== BREADCRUMBS ===== */}
         <div className="mb-6 relative z-10">
@@ -109,12 +108,13 @@ export default function NewsHubPage() {
                 <Link href={`/news/${featuredArticle.categorySlug}/${featuredArticle.slug}`} className="group block">
                   <GlassCard className="flex flex-col lg:flex-row gap-8 lg:gap-12 p-0 bg-white border border-transparent shadow-[0_4px_24px_rgba(0,0,0,0.04)] rounded-3xl overflow-hidden transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
                     {/* Cover Image Wrapper */}
-                    <div className="relative w-full lg:w-3/5 aspect-[4/3] lg:aspect-[16/9] overflow-hidden bg-slate-50/80 border-r border-slate-100">
+                    <div className="relative w-full lg:w-3/5 aspect-4/3 lg:aspect-video overflow-hidden bg-slate-50/80 border-r border-slate-100">
                       <Image
-                        src={encodeURI(featuredArticle.coverImage || (featuredArticle as { image?: string }).image || "/assets/images/logo%20kimxwed.png")}
+                        src={encodeURI(featuredArticle.coverImage || (featuredArticle as { image?: string }).image || "/assets/images/kimx-web-og-1200x630.jpg")}
                         alt={featuredArticle.title}
                         fill
-                        priority
+                        loading="eager"
+                        fetchPriority="high"
                         sizes="(max-width: 1024px) 100vw, 60vw"
                         className="object-contain w-full h-full transition-transform duration-700 hover:scale-[1.02]"
                       />

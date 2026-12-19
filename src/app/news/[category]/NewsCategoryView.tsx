@@ -72,10 +72,14 @@ export async function generateMetadata({ params }: ViewProps): Promise<Metadata>
     });
   }
 
+  // Empty categories are thin pages: keep them reachable but out of the index.
+  const hasArticles = getLatestArticles(getArticleRegistry(), { categorySlug: category }).length > 0;
+
   return buildMetadata({
     title: `${catInfo.label} | ข่าวสารและบทความ`,
     description: catInfo.description,
     path: `/news/${category}`,
+    noIndex: !hasArticles,
   });
 }
 
@@ -130,7 +134,7 @@ export default async function NewsCategoryView({ params }: ViewProps) {
       "name": "KIMX Web Agency",
       "logo": {
         "@type": "ImageObject",
-        "url": `${siteUrl}/assets/images/logo%20kimxwed.png`
+        "url": `${siteUrl}/assets/images/kimx-web-logo-512.png`
       }
     },
     "mainEntity": {
@@ -214,7 +218,10 @@ export default async function NewsCategoryView({ params }: ViewProps) {
                 </Link>
               </div>
             ) : (
-              <CategoryArticleGrid articles={filteredArticles} category={category} />
+              <>
+                <h2 className="sr-only">บทความและข่าวสารล่าสุดในหมวด {catInfo.label}</h2>
+                <CategoryArticleGrid articles={filteredArticles} category={category} />
+              </>
             )}
           </Container>
         </main>

@@ -428,7 +428,6 @@ export default function ArticleContent({ article }: ArticleContentProps) {
                               placeholder="blur"
                               blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxMCIgdmlld0JveD0iMCAwIDE2IDEwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjFmMmY2Ii8+PC9zdmc+"
                               loading="eager"
-                              priority={false}
                               className="object-contain w-full h-full rounded-2xl"
                             />
                           </div>

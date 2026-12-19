@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { articles } from "@/data/articles";
 import { buildMetadata } from "@/lib/seo";
+import { getArticlesCollectionSchema, safeJsonLd } from "@/lib/schema";
 import { siteConfig } from "@/data/site";
 import Container from "@/components/ui/Container";
 import FeaturedArticle from "@/components/articles/FeaturedArticle";
@@ -21,8 +22,14 @@ export const metadata: Metadata = buildMetadata({
 export const revalidate = 86400;
 
 export default function ArticlesPage() {
+  const schemas = getArticlesCollectionSchema(articles);
+
   return (
     <div className="relative overflow-x-clip bg-transparent pt-32 pb-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(schemas) }}
+      />
       {/* Background Decorative Grids & Orbs */}
       <div className="absolute inset-0 kimx-soft-grid opacity-80 z-0 pointer-events-none" />
       <div className="noise-overlay" />

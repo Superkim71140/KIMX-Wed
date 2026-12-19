@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "ui-ux-pro-max-skill", ".agents", "impeccable"]
+  "exclude": ["node_modules", "ui-ux-pro-max-skill", ".agents", "impeccable", ".open-next", ".wrangler"]
 }

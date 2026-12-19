@@ -150,84 +150,87 @@ export const portfolioItems: PortfolioItem[] = [
     badge: "เว็บธุรกิจบริการ"
   },
   {
-    slug: "ecommerce-online-store",
-    title: "E-commerce Website สำหรับร้านค้าออนไลน์",
-    clientName: "Modern Retail Brand",
-    category: ["corporate", "seo"],
-    industry: "ค้าปลีก & ร้านค้าออนไลน์",
-    year: "2025",
-    description: "เว็บไซต์จำหน่ายสินค้าออนไลน์ พร้อมหน้าแสดงรายการ สินค้าแนะนำ ระบบตะกร้าสินค้า ระบบชำระเงินออนไลน์ และหลังบ้านจัดการคำสั่งซื้อและสต็อกสินค้า",
-    image: "/assets/images/a2-ecommerce-website.png",
-    alt: "ตัวอย่างผลงาน E-commerce Website",
-    tags: ["E-commerce", "Cart", "Payment Gateway"],
+    slug: "mpl-transport",
+    title: "MPL Transport",
+    clientName: "MPL Transport",
+    category: ["hire", "moving", "seo"],
+    industry: "ขนส่งมอเตอร์ไซค์ ย้ายบ้าน & ส่งสินค้า",
+    year: "2026",
+    description: "เว็บไซต์บริการรถกระบะรับจ้างขนส่งทั่วไทย ทั้งขนส่งมอเตอร์ไซค์ ย้ายบ้าน และส่งสินค้า เน้นปุ่มโทรและ LINE ที่กดได้ทันที พร้อมแกลเลอรีรีวิวงานจริงจากลูกค้า",
+    image: "/images/portfolio/MPL_Transport_Website.webp",
+    alt: "ผลงานออกแบบเว็บไซต์ MPL Transport บริการขนส่งและย้ายบ้านทั่วไทย โดย KIMX Web",
+    tags: ["เว็บธุรกิจขนส่ง", "Local SEO", "Next.js"],
     metrics: [
-      { label: "ประเภท", value: "ร้านค้าออนไลน์" },
-      { label: "ระบบ", value: "ตะกร้า + ชำระเงิน" },
-      { label: "ชำระเงิน", value: "QR/Credit Card" }
+      { label: "ประเภท", value: "เว็บรถรับจ้างขนส่ง" },
+      { label: "รองรับ", value: "มือถือ 100%" },
+      { label: "โครงสร้าง", value: "SEO-ready" }
     ],
     features: [
-      "ระบบแสดงรายละเอียดและตัวเลือกสินค้า",
-      "ระบบตะกร้าสินค้าและคำนวณราคาสุทธิ",
-      "ระบบเชื่อมต่อ Gateway ชำระเงินด่วน",
-      "หลังบ้านจัดการใบส่งสินค้าและการขนส่ง"
+      "หน้าบริการแยกตามประเภทงานขนส่ง",
+      "ปุ่มโทรและ LINE ติดต่อด่วนทุกหน้า",
+      "แกลเลอรีรีวิวงานจริงจากลูกค้า",
+      "โครงสร้าง SEO สำหรับคำค้นรถรับจ้าง"
     ],
-    services: ["E-commerce Logic Setup", "Database Schema", "Security Hardening"],
-    techStack: ["React", "Next.js", "Tailwind v4", "PostgreSQL", "Stripe API"],
-    accent: "from-cyan-400 via-blue-500 to-violet-500",
-    badge: "ร้านค้าออนไลน์"
+    services: ["UI/UX Design", "Custom Frontend Dev", "On-Page SEO", "Local SEO"],
+    techStack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    liveUrl: "https://mpl-transport.com/",
+    accent: "from-blue-600 via-sky-500 to-cyan-400",
+    badge: "รถรับจ้าง & ขนส่ง"
   },
   {
-    slug: "landing-sale-page",
-    title: "Landing Page สำหรับยิงแอดปิดการขาย",
-    clientName: "Direct Response Campaign",
-    category: ["seo"],
-    industry: "เครื่องสำอาง & อาหารเสริม",
-    year: "2025",
-    description: "หน้า Sale Page สไตล์ฟังก์ชันนัลเน้นอัตราการปิดการขาย (Conversion Rate) มีดีไซน์กระตุ้นการตัดสินใจ แบนเนอร์โปรโมชัน และเชื่อมโยงส่งบรีฟเข้า LINE ทันที",
-    image: "/assets/images/a3-landing-page.png",
-    alt: "ตัวอย่างผลงาน Landing Page Sale Page",
-    tags: ["Landing Page", "Ads", "Conversion Focus"],
+    slug: "kpk789-transport",
+    title: "KPK789 Transport",
+    clientName: "KPK789 Transport",
+    category: ["hire", "moving", "seo"],
+    industry: "ย้ายบ้าน ย้ายคอนโด & ขนของ",
+    year: "2026",
+    description: "เว็บไซต์บริการย้ายบ้าน ย้ายคอนโด และย้ายหอพัก ด้วยรถกระบะตู้ทึบพร้อมทีมงาน ออกแบบให้ลูกค้าเห็นบริการ ผลงาน และกดขอราคาผ่าน LINE ได้ในไม่กี่วินาที",
+    image: "/images/portfolio/KPK789_Transport_Website.webp",
+    alt: "ผลงานออกแบบเว็บไซต์ KPK789 Transport บริการย้ายบ้านและขนของ โดย KIMX Web",
+    tags: ["เว็บธุรกิจขนส่ง", "ย้ายบ้าน", "Local SEO"],
     metrics: [
-      { label: "เป้าหมาย", value: "ปิดการขายด่วน" },
-      { label: "จุดเด่น", value: "CTA ปิดดีลง่าย" },
-      { label: "เชื่อมต่อ", value: "LINE API" }
+      { label: "ประเภท", value: "เว็บบริการขนย้าย" },
+      { label: "รองรับ", value: "มือถือ 100%" },
+      { label: "ติดต่อ", value: "LINE & โทรด่วน" }
     ],
     features: [
-      "ดีไซน์ Layout เน้น Conversion Rate",
-      "แบนเนอร์โปรโมชันพร้อมนับเวลาถอยหลัง",
-      "สไลด์โชว์รีวิวและใบรับรองคุณภาพ",
-      "ฟอร์มสั่งซื้อด่วนเชื่อมแจ้งเตือนไลน์"
+      "หน้าแรกเน้นบริการย้ายบ้าน ย้ายคอนโด",
+      "แกลเลอรีภาพงานขนย้ายจริง",
+      "ปุ่มขอใบเสนอราคาผ่าน LINE",
+      "โครงสร้าง SEO สำหรับคำค้นย้ายบ้าน"
     ],
-    services: ["Copywriting", "Fast LCP Optimization", "LINE Webhook Setup"],
-    techStack: ["Next.js Static Export", "Tailwind CSS", "CSS Animations"],
-    accent: "from-red-400 via-orange-500 to-amber-400",
-    badge: "Landing/Sale Page"
+    services: ["UI/UX Design", "Custom Frontend Dev", "On-Page SEO", "Local SEO"],
+    techStack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    liveUrl: "https://kpk789-transport.com/",
+    accent: "from-violet-600 via-purple-500 to-orange-400",
+    badge: "ย้ายบ้าน & ขนของ"
   },
   {
-    slug: "custom-web-system",
-    title: "Custom Web System สำหรับระบบเฉพาะธุรกิจ",
-    clientName: "Logistics & Warehouse Corp",
-    category: ["corporate"],
-    industry: "ขนส่ง & คลังสินค้า",
-    year: "2025",
-    description: "ระบบเว็บแอปพลิเคชันจัดการข้อมูลหลังบ้านของธุรกิจ มีระบบสมัครสมาชิก แดชบอร์ดสรุปสถิติ กราฟข้อมูล การจัดแจงสิทธิ์ และฟังก์ชันส่งออก Excel/PDF",
-    image: "/assets/images/a4-custom-web-system.png",
-    alt: "ตัวอย่างผลงาน Custom Web System",
-    tags: ["Custom System", "Dashboard", "API Integration"],
+    slug: "blk99-transport",
+    title: "BLK99 Transport",
+    clientName: "BLK99 Transport",
+    category: ["hire", "moving", "seo"],
+    industry: "ขนส่งสินค้า ย้ายบ้าน & ส่งมอเตอร์ไซค์",
+    year: "2026",
+    description: "เว็บไซต์รถกระบะรับจ้างขนส่งสินค้า ย้ายบ้าน และส่งมอเตอร์ไซค์ทั่วไทย ให้บริการหลักในสมุทรสาครและกรุงเทพฯ พร้อมตารางราคาและหน้าพื้นที่ให้บริการสำหรับ Local SEO",
+    image: "/images/portfolio/BLK99_Transport_Website.webp",
+    alt: "ผลงานออกแบบเว็บไซต์ BLK99 Transport รถรับจ้างขนส่งสมุทรสาคร-กรุงเทพฯ โดย KIMX Web",
+    tags: ["เว็บธุรกิจขนส่ง", "Local SEO", "Next.js"],
     metrics: [
-      { label: "ระบบ", value: "เว็บเฉพาะทาง" },
-      { label: "เชื่อมต่อ", value: "API Platform" },
-      { label: "รายงาน", value: "PDF & Excel" }
+      { label: "ประเภท", value: "เว็บรถรับจ้างขนส่ง" },
+      { label: "พื้นที่", value: "สมุทรสาคร-กรุงเทพฯ" },
+      { label: "โครงสร้าง", value: "SEO-ready" }
     ],
     features: [
-      "ระบบความปลอดภัยสิทธิ์การเข้าถึงข้อมูล",
-      "แดชบอร์ดแสดงผลสรุปกราฟธุรกิจ",
-      "ระบบ API หลังบ้านดึงข้อมูลเรียลไทม์",
-      "ระบบ Export รายงานการทำงานส่งออกเมล์"
+      "หน้าบริการขนส่งสินค้า ย้ายบ้าน ส่งมอเตอร์ไซค์",
+      "ตารางราคาอ่านง่ายบนมือถือ",
+      "หน้าพื้นที่ให้บริการสำหรับ Local SEO",
+      "ปุ่มโทรและ LINE ติดต่อด่วน"
     ],
-    services: ["System Architecture", "API Engineering", "Excel/PDF Generators"],
-    techStack: ["Next.js App Router", "NodeJS", "ChartJS", "Tailwind CSS"],
-    accent: "from-teal-400 via-cyan-400 to-lime-400",
-    badge: "Custom System"
+    services: ["UI/UX Design", "Custom Frontend Dev", "On-Page SEO", "Local SEO"],
+    techStack: ["Next.js", "Tailwind CSS", "TypeScript"],
+    liveUrl: "https://www.blk99transport.com/",
+    accent: "from-blue-700 via-blue-500 to-sky-400",
+    badge: "รถรับจ้าง & ขนส่ง"
   }
 ];

@@ -6,21 +6,21 @@ import CTAButton from "@/components/ui/CTAButton";
 
 export default function NotFound() {
   return (
-    <div className="relative min-h-screen flex items-center justify-center pt-24 pb-12 bg-slate-950">
+    <div className="relative min-h-screen flex items-center justify-center pt-24 pb-12 bg-[#F8FAFC]">
       {/* Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] bg-primary-glow/5 rounded-full blur-[100px] pointer-events-none" />
 
       <Container>
         <div className="max-w-md mx-auto text-center">
-          <GlassCard className="border-white/[0.04] !p-8 sm:!p-12" hoverScale={false} hoverGlow={true}>
-            <div className="w-16 h-16 rounded-2xl bg-white/[0.02] border border-white/[0.08] flex items-center justify-center text-primary-glow mx-auto mb-6 shadow-inner animate-bounce">
+          <GlassCard className="border-slate-200/80! p-8! sm:p-12!" hoverScale={false} hoverGlow={true}>
+            <div className="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-center text-primary-glow mx-auto mb-6 shadow-inner animate-bounce">
               <Compass className="w-8 h-8" />
             </div>
 
-            <h1 className="text-6xl font-extrabold text-white mb-2">404</h1>
-            <h2 className="text-xl font-bold text-white mb-4">ไม่พบหน้าที่คุณต้องการ</h2>
+            <h1 className="text-6xl font-extrabold text-slate-900 mb-2">404</h1>
+            <h2 className="text-xl font-bold text-slate-900 mb-4">ไม่พบหน้าที่คุณต้องการ</h2>
             
-            <p className="text-sm font-light text-slate-400 leading-relaxed mb-8">
+            <p className="text-sm text-slate-600 leading-relaxed mb-8">
               หน้าเว็บที่คุณกำลังพยายามเข้าถึงอาจถูกลบไปแล้ว เปลี่ยนชื่อ หรือไม่เปิดให้บริการชั่วคราว
             </p>
 

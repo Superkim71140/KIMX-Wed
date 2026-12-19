@@ -2,25 +2,16 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { Info } from "lucide-react";
+import Link from "next/link";
+import { Info, ArrowRight } from "lucide-react";
 import Container from "../ui/Container";
 import { siteConfig } from "@/data/site";
-
-const serviceAreas = [
-  "มหาชัย",
-  "สมุทรสาคร",
-  "กระทุ่มแบน",
-  "บ้านแพ้ว",
-  "พระราม 2",
-  "กรุงเทพฯ",
-  "นนทบุรี",
-  "นครปฐม",
-];
+import { serviceAreaProvinces } from "@/data/service-areas";
+import { servicePages } from "@/data/services";
 
 export default function LocalSEOSection() {
   const [inView, setInView] = useState(false);
   const [score, setScore] = useState(0);
-  const [hoveredChip, setHoveredChip] = useState<number | null>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,16 +66,15 @@ export default function LocalSEOSection() {
         <div className="max-w-7xl mx-auto px-6">
           {/* A. Header Area */}
           <div className="flex flex-col items-center justify-center mb-16 text-center animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F172A] -tracking-[0.02em] leading-tight mb-6 font-inter">
-              รับทำเว็บไซต์สมุทรสาคร<br />
+            <h2 id="local-seo-heading" className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0F172A] -tracking-[0.02em] leading-tight mb-6 font-inter">
+              รับทำเว็บไซต์กรุงเทพฯ และปริมณฑล<br />
               <span className="kimx-gradient-text text-transparent bg-clip-text bg-linear-to-r from-[#14B8A6] to-[#0EA5E9]">
                 พร้อมวางระบบให้ธุรกิจติด Google ง่ายขึ้น
               </span>
             </h2>
             
             <p className="text-[#64748b] font-medium text-[16px] max-w-3xl mx-auto">
-              KIMX Web Agency ออกแบบและพัฒนาเว็บไซต์สำหรับธุรกิจ ครบทั้งเว็บไซต์บริษัท 
-              ระบบร้านค้าออนไลน์ และโครงสร้าง SEO สำหรับการค้นหาบน Google ให้คุณโดดเด่นในทุกพื้นที่
+              {siteConfig.brandNameFull} ให้บริการรับทำเว็บไซต์กรุงเทพฯ และปริมณฑล ครอบคลุมนนทบุรี ปทุมธานี สมุทรปราการ และให้บริการออนไลน์ทั่วประเทศ ออกแบบเว็บไซต์บริษัท ร้านค้าออนไลน์ และวางโครงสร้าง Technical SEO โหลดไวระดับ A+ ราคาเริ่มต้น {siteConfig.pricingMin} เปิดทำการทุกวัน 09:00–18:00 น. โทร {siteConfig.telephone}
             </p>
           </div>
 
@@ -137,7 +127,7 @@ export default function LocalSEOSection() {
                 </div>
               </div>
               <div className="text-center">
-                <h4 className="text-slate-800 font-bold text-base tracking-wide mb-1">Google PageSpeed</h4>
+                <h3 className="text-slate-800 font-bold text-base tracking-wide mb-1">Google PageSpeed</h3>
                 <p className="text-slate-500 text-xs font-light">โครงสร้างความเร็วและคะแนน SEO ดีที่สุด</p>
               </div>
             </div>
@@ -157,47 +147,56 @@ export default function LocalSEOSection() {
               </div>
             </div>
 
-            {/* Slot C: Geo-Targeted Locations */}
-            <div className="glass-panel lg:col-span-12 rounded-[32px] p-8 sm:p-10 relative overflow-hidden bg-white/70 backdrop-blur-xl border border-slate-200/60 shadow-lg hover:border-teal-500/30 hover:shadow-xl transition-all duration-500 flex flex-col">
-              <div className="relative z-10">
-                <h3 className="text-xl font-black text-slate-800 mb-6 font-inter">พื้นที่บริการครอบคลุมระบบ Local SEO</h3>
-                <p className="text-slate-500 text-sm font-light mb-6 max-w-2xl">
-                  เราวางโครงสร้าง Local SEO เจาะลึกรายพื้นที่ได้อย่างแม่นยำ พร้อมขับเคลื่อนระบบดันเว็บไซต์ให้ติดหน้าแรก Google รองรับทุกธุรกิจในทุกจังหวัดทั่วประเทศไทย
-                </p>
-                
-                <div className="flex flex-wrap gap-3">
-                  {/* Master Nationwide Chip */}
-                  <span
-                    onMouseEnter={() => setHoveredChip(-1)}
-                    onMouseLeave={() => setHoveredChip(null)}
-                    className="kimx-chip relative px-5 py-3 rounded-full bg-slate-900 border border-teal-500/30 text-white text-[13px] font-extrabold transition-all duration-500 cursor-default hover:scale-105 shadow-[0_0_15px_rgba(20,184,166,0.15)] hover:shadow-[0_0_25px_rgba(20,184,166,0.35)] flex items-center gap-2"
-                  >
-                    <span>ทุกจังหวัดทั่วประเทศไทย (Nationwide)</span>
-                    {hoveredChip === -1 && (
-                      <span 
-                        className="absolute inset-0 rounded-full bg-teal-400 animate-ping pointer-events-none" 
-                        style={{ animationDuration: "2s", opacity: 0.08 }} 
-                      />
-                    )}
-                  </span>
+            {/* Slot C: Geo-Targeted Locations — structured links, zero SEO loss */}
+            <div className="kimx-type-reset lg:col-span-12 rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-10 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_16px_40px_-28px_rgba(15,23,42,0.18)]">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h3 className="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">พื้นที่บริการครอบคลุมระบบ Local SEO</h3>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#64748B]">
+                    วางโครงสร้าง Local SEO รายพื้นที่ ให้ธุรกิจของคุณถูกค้นเจอในจังหวัดที่ลูกค้าอยู่จริง
+                  </p>
+                </div>
+                <Link href="/areas" className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-[#0F766E] hover:underline">
+                  ดูพื้นที่ทั้งหมด <ArrowRight size={15} aria-hidden="true" />
+                </Link>
+              </div>
 
-                  {serviceAreas.map((area, idx) => (
-                    <span
-                      key={idx}
-                      onMouseEnter={() => setHoveredChip(idx)}
-                      onMouseLeave={() => setHoveredChip(null)}
-                      className="kimx-chip relative px-5 py-3 rounded-full bg-[#F4F8FB] border border-slate-200 text-[#334155] text-[13px] font-bold transition-all duration-300 cursor-default hover:scale-105"
-                    >
-                      {area}
-                      {/* Slow-spreading faint radial pulse wave aura */}
-                      {hoveredChip === idx && (
-                        <span 
-                          className="absolute inset-0 rounded-full bg-teal-400 animate-ping pointer-events-none" 
-                          style={{ animationDuration: "2s", opacity: 0.05 }} 
-                        />
-                      )}
-                    </span>
-                  ))}
+              <div className="mt-8 grid gap-10 border-t border-slate-100 pt-8 md:grid-cols-[1fr_1.4fr] md:gap-14">
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#64748B]">พื้นที่ให้บริการ 5 จังหวัด</h4>
+                  <ul className="m-0 mt-4 list-none divide-y divide-slate-100 p-0">
+                    {serviceAreaProvinces.map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={`/areas/${p.slug}`}
+                          className="group flex items-center justify-between py-2.5 text-[15px] font-medium text-[#0F172A] transition-colors duration-200 hover:text-[#0F766E]"
+                        >
+                          รับทำเว็บไซต์ {p.provinceName}
+                          <ArrowRight size={15} aria-hidden="true" className="text-[#94A3B8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-[#0F766E] motion-reduce:transition-none" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-[13px] leading-relaxed text-[#64748B]">
+                    ครอบคลุมกรุงเทพฯ นนทบุรี ปทุมธานี สมุทรปราการ และให้บริการรับทำเว็บไซต์ออนไลน์ทั่วประเทศ
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#64748B]">บริการเฉพาะทาง</h4>
+                  <ul className="m-0 mt-4 grid list-none gap-x-8 p-0 sm:grid-cols-2">
+                    {servicePages.map((s) => (
+                      <li key={s.slug} className="border-b border-slate-100">
+                        <Link
+                          href={`/services/${s.slug}`}
+                          className="group flex items-center justify-between gap-3 py-2.5 text-[15px] text-[#334155] transition-colors duration-200 hover:text-[#0F766E]"
+                        >
+                          {s.keyword}
+                          <ArrowRight size={14} aria-hidden="true" className="shrink-0 text-transparent transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-[#0F766E] motion-reduce:transition-none" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </div>
@@ -221,7 +220,7 @@ export default function LocalSEOSection() {
                   <span>คุยรายละเอียดผ่าน LINE</span>
                 </a>
                 <a
-                  href="#free-audit"
+                  href="#contact"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white border border-slate-200 text-slate-800 font-bold text-[16px] hover:bg-slate-50 hover:border-slate-300 hover:scale-105 active:scale-95 transition-all duration-500 ease-out"
                 >
                   ขอตรวจ SEO ฟรี

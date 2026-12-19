@@ -26,7 +26,8 @@ export default function FeaturedArticle() {
               src="/assets/images/kimxwed_11zon.webp"
               alt="ทำไมต้อง KIMX Web Agency"
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover transition-transform duration-700 hover:scale-105"
             />
@@ -42,11 +43,11 @@ export default function FeaturedArticle() {
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 leading-snug">
-            ทำไมต้อง KIMX Web? คำตอบของธุรกิจยุคดิจิทัล 2025
+            ทำไมต้อง KIMX Web? คำตอบของธุรกิจยุคดิจิทัล
           </h2>
 
           <p className="text-sm font-light text-slate-600 leading-relaxed mb-6 sm:mb-8">
-            ในยุคที่ใครๆ ก็มีเว็บไซต์ได้ แต่ไม่ใช่ทุกเว็บที่จะ &quot;ขายของได้จริง&quot; ที่ KIMX Web เราไม่ได้แค่เขียนโค้ด แต่เราสร้าง &quot;สินทรัพย์ดิจิทัล&quot; ที่ออกแบบมาเพื่อปิดการขาย รองรับ SEO ตั้งแต่โครงสร้าง และมีความเร็วระดับ A+ เพื่อประสบการณ์การใช้งานที่ดีที่สุดของลูกค้าคุณ
+            ในยุคที่ใครๆ ก็มีเว็บไซต์ได้ แต่ไม่ใช่ทุกเว็บที่จะ &quot;ขายของได้จริง&quot; ที่ KIMX Web เราไม่ได้แค่เขียนโค้ด แต่เราสร้าง &quot;สินทรัพย์ดิจิทัล&quot; ที่ออกแบบมาเพื่อปิดการขาย รองรับ SEO ตั้งแต่โครงสร้าง และออกแบบให้ผ่านเกณฑ์ Core Web Vitals เพื่อประสบการณ์การใช้งานที่ดีที่สุดของลูกค้าคุณ
           </p>
 
           <div>

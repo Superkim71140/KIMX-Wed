@@ -12,12 +12,12 @@ interface RelatedArticlesProps {
   currentArticle: NormalizedArticle;
 }
 
-const getSafeRelatedImageUrl = (art: any): string => {
+const getSafeRelatedImageUrl = (art: { coverImage?: string; image?: string }): string => {
   // Check all potential image data keys securely
-  const rawPath = art.coverImage || art.image || "/assets/images/logo%20kimxwed.png";
+  const rawPath = art.coverImage || art.image || "/assets/images/kimx-web-og-1200x630.jpg";
   
   if (!rawPath || typeof rawPath !== "string") {
-    return "/assets/images/logo%20kimxwed.png";
+    return "/assets/images/kimx-web-og-1200x630.jpg";
   }
   
   const trimmedPath = rawPath.trim();
@@ -89,7 +89,7 @@ export default function RelatedArticles({ currentArticle }: RelatedArticlesProps
           {relatedArticles.map((article) => (
             <Link className="group block" href={`/news/${article.categorySlug}/${article.slug}`} key={article.slug}>
               <div className="flex flex-col h-full space-y-4">
-                <div className="relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-slate-50/50 border border-slate-100">
+                <div className="relative w-full aspect-16/10 overflow-hidden rounded-2xl bg-slate-50/50 border border-slate-100">
                   <Image
                     alt={article.title}
                     className="object-contain w-full h-full bg-slate-50/50 transition-transform duration-700 ease-out group-hover:scale-[1.025]"

@@ -55,10 +55,10 @@ function formatThaiDate(dateValue?: string) {
 }
 
 const getSafeImageUrl = (art: NormalizedArticle | { coverImage?: string; image?: string }): string => {
-  const rawPath = ('coverImage' in art ? art.coverImage : undefined) || ('image' in art ? art.image : undefined) || "/assets/images/logo%20kimxwed.png";
-  if (!rawPath || typeof rawPath !== "string") return "/assets/images/logo%20kimxwed.png";
+  const rawPath = ('coverImage' in art ? art.coverImage : undefined) || ('image' in art ? art.image : undefined) || "/assets/images/kimx-web-og-1200x630.jpg";
+  if (!rawPath || typeof rawPath !== "string") return "/assets/images/kimx-web-og-1200x630.jpg";
   // Safely intercept gradient strings that would crash next/image
-  if (rawPath.includes("gradient")) return "/assets/images/logo%20kimxwed.png";
+  if (rawPath.includes("gradient")) return "/assets/images/kimx-web-og-1200x630.jpg";
   // Safely encode URI to convert raw spaces to %20, preventing Next.js URL constructor crashes.
   return encodeURI(rawPath);
 };
@@ -158,7 +158,7 @@ export default function CategoryArticleGrid({
 
       <motion.div
         layout
-        className="grid min-h-[400px] auto-rows-fr grid-cols-1 items-stretch gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
+        className="grid min-h-100 auto-rows-fr grid-cols-1 items-stretch gap-6 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4"
       >
         <AnimatePresence mode="popLayout">
           {displayArticles.map((article) => {
@@ -183,7 +183,7 @@ export default function CategoryArticleGrid({
                   className="group block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-4"
                 >
                   <GlassCard
-                    className="flex h-full min-w-0 min-h-[520px] flex-col overflow-hidden rounded-2xl border-none bg-white p-0 shadow-[0_4px_24px_rgba(0,0,0,0.04)] transition-shadow duration-500 hover:shadow-[0_20px_50px_rgba(15,23,42,0.08)]"
+                    className="flex h-full min-w-0 min-h-130 flex-col overflow-hidden rounded-2xl border-none bg-white p-0 shadow-[0_4px_24px_rgba(0,0,0,0.04)] transition-shadow duration-500 hover:shadow-[0_20px_50px_rgba(15,23,42,0.08)]"
                     hoverScale={false}
                     hoverGlow={false}
                   >
@@ -213,11 +213,11 @@ export default function CategoryArticleGrid({
                         <span className="truncate">{article.readingTime}</span>
                       </div>
 
-                      <h3 className="mb-3 min-w-0 min-h-[3.5rem] break-words font-sans text-base font-bold leading-snug tracking-tight text-slate-900 transition-colors duration-300 [overflow-wrap:anywhere] group-hover:text-sky-600 sm:text-lg line-clamp-2">
+                      <h3 className="mb-3 min-w-0 min-h-14 wrap-anywhere font-sans text-base font-bold leading-snug tracking-tight text-slate-900 transition-colors duration-300 group-hover:text-sky-600 sm:text-lg line-clamp-2">
                         {article.title}
                       </h3>
 
-                      <p className="mb-6 min-w-0 min-h-[4.5rem] break-words font-sans text-xs font-light leading-relaxed text-slate-600 sm:text-sm line-clamp-3 [overflow-wrap:anywhere]">
+                      <p className="mb-6 min-w-0 min-h-18 wrap-anywhere font-sans text-xs font-light leading-relaxed text-slate-600 sm:text-sm line-clamp-3">
                         {article.description}
                       </p>
 

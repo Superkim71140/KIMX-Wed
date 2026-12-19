@@ -52,11 +52,11 @@ export default function ArticleCTA({ slug, accentColor }: ArticleCTAProps) {
   const content = getCtaContent();
 
   return (
-    <section className="py-12 pb-24 bg-slate-950">
+    <section className="py-12 pb-24 bg-transparent">
       <Container>
         <div className="max-w-3xl mx-auto">
           <GlassCard
-            className="text-center border-white/[0.05] !p-8 sm:!p-12 relative overflow-hidden"
+            className="text-center border-slate-200/80! p-8! sm:p-12! relative overflow-hidden"
             hoverScale={false}
             hoverGlow={false}
             style={{
@@ -69,11 +69,11 @@ export default function ArticleCTA({ slug, accentColor }: ArticleCTAProps) {
               style={{ backgroundColor: accentColor }}
             />
 
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">
               {content.title}
             </h3>
             
-            <p className="text-sm sm:text-base font-light text-slate-300 leading-relaxed mb-8 max-w-lg mx-auto">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-8 max-w-lg mx-auto">
               {content.desc}
             </p>
 

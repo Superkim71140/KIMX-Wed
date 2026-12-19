@@ -1,0 +1,20 @@
+{
+  "capturedAt": "2026-11-27T04:21:44+07:00",
+  "domain": "https://kimx-web.vercel.app",
+  "summary": {
+    "totalPublicHtmlPages": 39,
+    "sitemapUrls": 37,
+    "seoAuditErrors": 0,
+    "sitemapErrors": 0,
+    "h1Compliance": "39/39 (exactly one <h1> per page)",
+    "canonicalCompliance": "39/39 (https://kimx-web.vercel.app)"
+  },
+  "keyRoutes": {
+    "/": { "h1": 1, "h2": 12, "titleLength": 71, "descriptionLength": 162, "schemaTypes": ["Organization", "WebSite", "WebPage", "ProfessionalService", "FAQPage"] },
+    "/about": { "h1": 1, "h2": 3, "titleLength": 60, "descriptionLength": 125, "schemaTypes": ["AboutPage", "BreadcrumbList"] },
+    "/portfolio": { "h1": 1, "h2": 1, "titleLength": 41, "descriptionLength": 148 },
+    "/articles": { "h1": 1, "h2": 3, "titleLength": 51, "descriptionLength": 104 },
+    "/news": { "h1": 1, "h2": 2, "titleLength": 58, "descriptionLength": 91, "schemaTypes": ["CollectionPage"] }
+  },
+  "driftGuardCommand": "npm run build && npm run seo:check"
+}
